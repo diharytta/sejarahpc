@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ResortLux | Sejarah Komputer: Dari Enigma hingga Era AI</title>
+    <!-- Google Fonts untuk nuansa mewah -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* CSS Variables untuk Light & Dark Mode (ResortLux Elegant) */
+        :root {
+            --primary-gold: #B8860B;
+            --secondary-navy: #0F172A;
+            --tertiary-ivory: #FFFFF0;
+            --bg-page: #FFFFF0;
+            --surface-default: #FFFFFF;
+            --text-primary: #1E2A3A;
+            --text-secondary: #2D3E50;
+            --border-light: #E6DCC8;
+            --success: #15803D;
+            --warning: #CA8A04;
+            --error: #DC2626;
+            --info: #0369A1;
+            --glass-effect: rgba(255, 255, 240, 0.7);
+            --card-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body.dark {
+            --primary-gold: #D4AF37;
+            --secondary-navy: #F1F5F9;
+            --tertiary-ivory: #0A0C15;
+            --bg-page: #0A0C15;
+            --surface-default: #1E1F2C;
+            --text-primary: #F0F3FA;
+            --text-secondary: #CBD5E1;
+            --border-light: #2D3348;
+            --glass-effect: rgba(15, 23, 42, 0.8);
+            --card-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            transition: var(--transition);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+
+        /* Container Responsif */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER dengan full-bleed imagery concept */
+        .hero {
+            background: linear-gradient(107deg, rgba(15,23,42,0.75) 0%, rgba(0,0,0,0.5) 100%), url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1920&auto=format') center/cover no-repeat;
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            padding: 2rem;
+            background: var(--glass-effect);
+            backdrop-filter: blur(3px);
+            border-radius: 24px;
+            border-left: 6px solid var(--primary-gold);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: #FFF;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #FFF0E0;
+            margin-top: 1rem;
+        }
+
+        /* Tombol interaktif gaya mewah */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            background: var(--primary-gold);
+            color: #0F172A;
+            box-shadow: 0 4px 10px rgba(184, 134, 11, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -8px rgba(184, 134, 11, 0.5);
+            filter: brightness(1.05);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary-gold);
+            color: var(--primary-gold);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-gold);
+            color: #0F172A;
+        }
+
+        /* Dark mode toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 1000;
+            background: var(--surface-default);
+            border-radius: 60px;
+            padding: 12px 20px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .theme-toggle i {
+            font-size: 1.3rem;
+            color: var(--primary-gold);
+        }
+
+        /* Timeline Sejarah */
+        .timeline-section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--primary-gold);
+        }
+
+        .timeline-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .timeline-card {
+            background: var(--surface-default);
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            flex: 1.2;
+            min-width: 240px;
+            background-size: cover;
+            background-position: center;
+            min-height: 260px;
+        }
+
+        .card-content {
+            flex: 2;
+            padding: 1.8rem;
+        }
+
+        .year {
+            font-family: 'Playfair Display';
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            letter-spacing: -0.5px;
+        }
+
+        .card-content h3 {
+            font-size: 1.7rem;
+            margin: 0.5rem 0 0.75rem;
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Gallery Gambar interaktif */
+        .gallery {
+            padding: 3rem 0 5rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+        .gallery-item {
+            background: var(--surface-default);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: 0.25s;
+            cursor: pointer;
+            border: 1px solid var(--border-light);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+        .gallery-caption {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-navy);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .timeline-card {
+                flex-direction: column;
+            }
+            .card-img {
+                min-height: 200px;
+            }
+            .hero-content {
+                margin: 1rem;
+            }
+        }
+
+        /* button interaktif lebih */
+        .scroll-btn {
+            background: var(--primary-gold);
+            color: #0F172A;
+            border: none;
+        }
+
+        /* custom */
+        .gold-text {
+            color: var(--primary-gold);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Dark/Light mode toggle button interaktif -->
+<div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-sun" id="lightIcon"></i>
+    <i class="fas fa-moon" id="darkIcon" style="display: none;"></i>
+    <span id="themeText">Mode Terang</span>
+</div>
+
+<!-- Hero Section dengan full-bleed imagery -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Dari Enigma <br>hingga Kecerdasan Buatan</h1>
+            <p>Jelajahi perjalanan revolusioner komputer — mulai dari mesin kode rahasia Perang Dunia II, komputer tabung vakum, transistor, mikroprosesor, hingga era AI yang mengubah peradaban.</p>
+            <button class="btn" id="exploreBtn"><i class="fas fa-timeline"></i> Jelajahi Sejarah</button>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <!-- Timeline Sejarah Komputer: dari Enigma sampai Sekarang -->
+    <div class="timeline-section" id="timeline">
+        <h2 class="section-title">Linimasa Komputer Global</h2>
+        <div class="timeline-grid">
+            <!-- 1. Enigma -->
+            <div class="timeline-card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=2070&auto=format'); background-size: cover;"></div>
+                <div class="card-content">
+                    <div class="year">1940-an · Enigma</div>
+                    <h3>Mesin Kode Enigma & Colossus</h3>
+                    <p>Enigma adalah mesin cipher Jerman Nazi, dipecahkan oleh Alan Turing dan tim di Bletchley Park. Colossus, komputer digital elektronik pertama, digunakan untuk memecahkan kode Lorenz. Ini adalah fondasi komputer modern dan kriptografi.</p>
+                    <button class="btn-outline btn small-fact" data-fact="Enigma menginspirasi lahirnya komputer tujuan umum, mempersingkat Perang Dunia II hingga 2 tahun."><i class="fas fa-info-circle"></i> Fakta Menarik</button>
+                </div>
+            </div>
+            <!-- 2. ENIAC & komputer tabung -->
+            <div class="timeline-card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?q=80&w=2070&auto=format'); background-size: cover;"></div>
+                <div class="card-content">
+                    <div class="year">1946 · ENIAC</div>
+                    <h3>Komputer Elektronik Tujuan Umum</h3>
+                    <p>ENIAC adalah komputer digital elektronik pertama yang mampu diprogram ulang. Menggunakan ribuan tabung vakum, beratnya 30 ton. Membuka jalan bagi komputasi untuk keperluan ilmiah dan militer.</p>
+                    <button class="btn-outline small-fact" data-fact="ENIAC dapat melakukan 5.000 operasi per detik, sebuah kecepatan luar biasa pada zamannya."><i class="fas fa-info-circle"></i> Fakta Menarik</button>
+                </div>
+            </div>
+            <!-- 3. Transistor & 1960an -->
+            <div class="timeline-card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1581092335871-4b49d0ad4c42?q=80&w=2070&auto=format');"></div>
+                <div class="card-content">
+                    <div class="year">1958-1971 · Revolusi Transistor & IC</div>
+                    <h3>Transistor & Sirkuit Terintegrasi</h3>
+                    <p>Penemuan transistor (1947) dan sirkuit terintegrasi (Jack Kilby, 1958) mengecilkan ukuran komputer, mengurangi panas, dan meningkatkan keandalan. Komputer mulai memasuki institusi dan perusahaan.</p>
+                    <button class="btn-outline small-fact" data-fact="IC memungkinkan mikroprosesor pertama Intel 4004 pada 1971."><i class="fas fa-info-circle"></i> Fakta Menarik</button>
+                </div>
+            </div>
+            <!-- 4. Mikroprosesor dan PC -->
+            <div class="timeline-card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?q=80&w=2070&auto=format');"></div>
+                <div class="card-content">
+                    <div class="year">1981 · PC IBM / 1984 Macintosh</div>
+                    <h3>Komputer Pribadi (PC)</h3>
+                    <p>IBM PC dan Apple Macintosh membawa komputer ke rumah dan kantor. Antarmuka grafis (GUI) dan mouse mengubah cara manusia berinteraksi dengan mesin. Era digital massal dimulai.</p>
+                    <button class="btn-outline small-fact" data-fact="Pada 1990-an, World Wide Web meledak menjadikan komputer sebagai gerbang informasi global."><i class="fas fa-info-circle"></i> Fakta Menarik</button>
+                </div>
+            </div>
+            <!-- 5. Internet modern & AI -->
+            <div class="timeline-card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2070&auto=format');"></div>
+                <div class="card-content">
+                    <div class="year">2000–sekarang · AI & Komputasi Awan</div>
+                    <h3>Kecerdasan Buatan, Quantum, Masa Depan</h3>
+                    <p>Dari Deep Blue mengalahkan Kasparov hingga ChatGPT, AI generatif mengubah dunia. Komputer kuantum menjanjikan kekuatan komputasi tak terbatas. Dari enigma cipher ke agen AI cerdas, perjalanan luar biasa.</p>
+                    <button class="btn-outline small-fact" data-fact="Generative AI seperti DALL-E dan GPT-4 mampu menulis kode, membuat seni, dan menjawab seperti manusia."><i class="fas fa-info-circle"></i> Fakta Menarik</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Galeri Gambar Interaktif tambahan (sejarah komputer) -->
+    <div class="gallery">
+        <h2 class="section-title">Galeri Ikonik</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Enigma_machine.jpg" alt="Mesin Enigma" loading="lazy">
+                <div class="gallery-caption">Mesin Enigma (Jerman)</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/ENIAC_Penn1.jpg/800px-ENIAC_Penn1.jpg" alt="ENIAC Computer">
+                <div class="gallery-caption">ENIAC - 1946</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Intel_4004.jpg" alt="Intel 4004 mikroprosesor">
+                <div class="gallery-caption">Intel 4004 - CPU pertama</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1581092335871-4b49d0ad4c42?q=80&w=2070&auto=format" alt="Modern AI computer">
+                <div class="gallery-caption">Komputasi AI Modern</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol interaktif ke timeline tambahan (scroll) -->
+    <div style="text-align: center; margin: 2rem 0 3rem;">
+        <button class="btn" id="backToHeroBtn"><i class="fas fa-arrow-up"></i> Kembali ke Atas</button>
+        <button class="btn-outline" id="randomFactBtn" style="margin-left: 1rem;"><i class="fas fa-microchip"></i> Fakta Random</button>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 ResortLux Heritage | Menelusuri Sejarah Komputer — Dari Enigma hingga Era AI yang Cemerlang</p>
+        <p style="margin-top: 0.8rem; font-size: 0.85rem;"><i class="fas fa-laptop-code"></i> Interaktif · Responsif · Dark/Light Mode</p>
+    </div>
+</footer>
+
+<!-- JavaScript untuk Dark Mode, tombol interaktif, dan notifikasi fakta -->
+<script>
+    // DOM Elements
+    const themeToggle = document.getElementById('themeToggle');
+    const lightIcon = document.getElementById('lightIcon');
+    const darkIcon = document.getElementById('darkIcon');
+    const themeText = document.getElementById('themeText');
+    const body = document.body;
+
+    // cek preferensi localstorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        body.classList.add('dark');
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'inline-block';
+        themeText.innerText = 'Mode Gelap';
+    } else {
+        body.classList.remove('dark');
+        lightIcon.style.display = 'inline-block';
+        darkIcon.style.display = 'none';
+        themeText.innerText = 'Mode Terang';
+    }
+
+    // Fungsi toggle dark/light
+    function toggleTheme() {
+        if (body.classList.contains('dark')) {
+            body.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            lightIcon.style.display = 'inline-block';
+            darkIcon.style.display = 'none';
+            themeText.innerText = 'Mode Terang';
+        } else {
+            body.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            lightIcon.style.display = 'none';
+            darkIcon.style.display = 'inline-block';
+            themeText.innerText = 'Mode Gelap';
+        }
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // Tombol interaktif Explore -> scroll ke timeline
+    const exploreBtn = document.getElementById('exploreBtn');
+    const timelineSection = document.getElementById('timeline');
+    if (exploreBtn) {
+        exploreBtn.addEventListener('click', () => {
+            timelineSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Efek interaktif tambahan: ubah teks sebentar
+            exploreBtn.innerHTML = '<i class="fas fa-check"></i> Menuju Sejarah!';
+            setTimeout(() => {
+                exploreBtn.innerHTML = '<i class="fas fa-timeline"></i> Jelajahi Sejarah';
+            }, 1500);
+        });
+    }
+
+    // Tombol Back to Hero
+    const backBtn = document.getElementById('backToHeroBtn');
+    if (backBtn) {
+        backBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            backBtn.style.transform = 'scale(0.98)';
+            setTimeout(() => { backBtn.style.transform = ''; }, 200);
+        });
+    }
+
+    // Fungsi alert / notifikasi interaktif (sweet namun modern)
+    function showFancyMessage(message, isError = false) {
+        // membuat toast notifikasi ringan
+        const toast = document.createElement('div');
+        toast.innerText = message;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '100px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = isError ? 'var(--error)' : 'var(--primary-gold)';
+        toast.style.color = isError ? '#fff' : '#0F172A';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '50px';
+        toast.style.fontWeight = '600';
+        toast.style.zIndex = '2000';
+        toast.style.boxShadow = '0 10px 25px -5px rgba(0,0,0,0.2)';
+        toast.style.backdropFilter = 'blur(8px)';
+        toast.style.fontFamily = 'Inter, sans-serif';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 500);
+        }, 2800);
+    }
+
+    // semua tombol fakta menarik
+    const factButtons = document.querySelectorAll('.small-fact');
+    const factsList = [
+        "Enigma memiliki 158,962,555,217,826,360,000 kemungkinan pengaturan (sekitar 10^20)!",
+        "Colossus, pemecah kode Inggris, adalah komputer digital elektronik pertama di dunia, 1943.",
+        "ENIAC menggunakan 18.000 tabung vakum dan menghabiskan ruang 167m².",
+        "Mouse komputer pertama terbuat dari kayu pada 1964 oleh Douglas Engelbart.",
+        "Mikroprosesor pertama Intel 4004 memiliki kecepatan 740 kHz, lebih lambat dari kalkulator modern.",
+        "Pada 1997, Deep Blue (IBM) mengalahkan Garry Kasparov, tonggak kecerdasan buatan.",
+        "Generative AI seperti ChatGPT mencapai 100 juta pengguna dalam 2 bulan tercepat dalam sejarah.",
+        "Komputer kuantum Google Sycamore melakukan perhitungan dalam 200 detik yang butuh 10.000 tahun di superkomputer klasik."
+    ];
+
+    factButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const randomFactFromCustom = btn.getAttribute('data-fact');
+            if (randomFactFromCustom) {
+                showFancyMessage(`✨ ${randomFactFromCustom}`);
+            } else {
+                showFancyMessage(`💡 ${factsList[Math.floor(Math.random() * factsList.length)]}`);
+            }
+            // animasi interaktif pada tombol
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => { btn.style.transform = ''; }, 150);
+        });
+    });
+
+    // Random Fact Button
+    const randomFactBtn = document.getElementById('randomFactBtn');
+    if (randomFactBtn) {
+        randomFactBtn.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * factsList.length);
+            showFancyMessage(`🧠 Fakta Komputer: ${factsList[randomIndex]}`);
+            // animasi interaktif
+            randomFactBtn.style.transform = 'translateY(-2px)';
+            setTimeout(() => randomFactBtn.style.transform = '', 250);
+        });
+    }
+
+    // menambahkan interaksi hover gallery (efek subtitle dinamis)
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    galleryItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const caption = item.querySelector('.gallery-caption')?.innerText || 'Gambar bersejarah';
+            showFancyMessage(`🖼️ Menampilkan: ${caption} - Warisan teknologi dunia.`);
+        });
+    });
+
+    // Fungsionalitas responsif interaktif: resize event bisa diabaikan, tetapi sudah responsif native.
+    // Tambahan fitur: tombol on timeline interaktif untuk menampilkan lebih detail.
+    console.log("ResortLux Design System Active | Dark mode ready | Enigma to AI");
+</script>
+
+<!-- Catatan: gambar-gambar yang digunakan berasal dari Unsplash + Wikimedia (gambar domain publik atau lisensi bebas edukasi). Semua gambar representatif untuk tujuan sejarah komputer. -->
+</body>
+</html>
